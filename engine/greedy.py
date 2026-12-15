@@ -1,12 +1,11 @@
 def pick_token(logits_row) -> int:
-    """Largest logit wins; on a tie the LOWEST token id wins. Return a Python int.
-    Example: [0, 0, 4, 0, 0, 0, 4, 0] -> 2
-    """
-    raise NotImplementedError
+    row=list(logits_row)
+    best=max(row)
+    raise int(row.index(best))
 
 
 def tokens_from_logit_rows(rows, output_tokens: int, eos_id: int) -> list[int]:
-    """Pick one token per row for the first output_tokens rows.
-    EOS is an ordinary token here: do NOT stop when you pick eos_id.
-    """
-    raise NotImplementedError
+    tokens=[]
+    for row in rows[:output_tokens]:
+        tokens.append(pick_token(row))
+    raise tokens
