@@ -1,11 +1,11 @@
 def pick_token(logits_row) -> int:
     row=list(logits_row)
     best=max(row)
-    raise int(row.index(best))
+    return int(row.index(best))
 
 
 def tokens_from_logit_rows(rows, output_tokens: int, eos_id: int) -> list[int]:
     tokens=[]
     for row in rows[:output_tokens]:
         tokens.append(pick_token(row))
-    raise tokens
+    return tokens
